@@ -47,16 +47,16 @@ export type EffectiveContextPruningSettings = {
 
 export const DEFAULT_CONTEXT_PRUNING_SETTINGS: EffectiveContextPruningSettings = {
   mode: "cache-ttl",
-  ttlMs: 5 * 60 * 1000,
+  ttlMs: 3 * 60 * 1000,
   keepLastAssistants: 3,
-  softTrimRatio: 0.3,
-  hardClearRatio: 0.5,
+  softTrimRatio: 0.2,
+  hardClearRatio: 0.35,
   minPrunableToolChars: 50_000,
   tools: {},
   softTrim: {
-    maxChars: 4_000,
-    headChars: 1_500,
-    tailChars: 1_500,
+    maxChars: 2_000,
+    headChars: 800,
+    tailChars: 800,
   },
   hardClear: {
     enabled: true,

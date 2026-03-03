@@ -5,18 +5,18 @@ import { log } from "./logger.js";
 
 /**
  * Maximum share of the context window a single tool result should occupy.
- * This is intentionally conservative – a single tool result should not
- * consume more than 30% of the context window even without other messages.
+ * A single tool result should not consume more than 20% of the context
+ * window to leave room for conversation history and system prompt.
  */
-const MAX_TOOL_RESULT_CONTEXT_SHARE = 0.3;
+const MAX_TOOL_RESULT_CONTEXT_SHARE = 0.2;
 
 /**
  * Hard character limit for a single tool result text block.
  * Even for the largest context windows (~2M tokens), a single tool result
- * should not exceed ~400K characters (~100K tokens).
+ * should not exceed ~200K characters (~50K tokens).
  * This acts as a safety net when we don't know the context window size.
  */
-export const HARD_MAX_TOOL_RESULT_CHARS = 400_000;
+export const HARD_MAX_TOOL_RESULT_CHARS = 200_000;
 
 /**
  * Minimum characters to keep when truncating.
